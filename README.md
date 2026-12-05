@@ -65,6 +65,18 @@ MagicDNS 会把 `go` 解析到服务器的 Tailscale IP，在外面开着 Tailsc
 - 服务器本机上的服务：写成 `http://go:端口`，在家和在外面都能打开
 - 家里其他设备：在那台设备上也装 Tailscale，或者把服务器设成子网路由（`--advertise-routes`）
 
+## AI Agent Skill（可选）
+
+[`skills/golink/SKILL.md`](skills/golink/SKILL.md) 是一个 Agent Skill，装上后可以直接用自然语言让 AI 助手管理链接，比如「加一个 go/nas 到 http://go:5000」。
+
+```bash
+# Antigravity：链接到全局 skills 目录
+mkdir -p ~/.gemini/config/skills
+ln -s "$(pwd)/skills/golink" ~/.gemini/config/skills/golink
+```
+
+如果本机解析不了 `go`，设置环境变量 `GOLINK_URL=http://<服务器IP>`。
+
 ## 维护
 
 ```bash
