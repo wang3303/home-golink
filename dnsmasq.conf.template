@@ -1,0 +1,15 @@
+# Minimal LAN DNS config for go/ links
+# __LAN_IP__ is replaced by install.sh with this server's LAN IP.
+
+listen-address=127.0.0.1,__LAN_IP__
+bind-interfaces
+
+# Do not read /etc/resolv.conf to avoid forwarding loops
+no-resolv
+
+# Upstream DNS servers
+server=1.1.1.1
+server=8.8.8.8
+
+# Map 'go' (and *.go) to this home server
+address=/go/__LAN_IP__
